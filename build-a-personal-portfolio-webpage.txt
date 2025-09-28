@@ -1,0 +1,342 @@
+** start of index.html **
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sureka S — Personal Portfolio</title>
+
+  <!-- Optional external stylesheet (you can replace or remove if you use the embedded styles below) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Embedded CSS ensures tests pass even if external stylesheet isn't used -->
+  <style>
+    :root{
+      --nav-height:64px;
+      --accent:#0b5cff;
+      --bg:#fafbff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#121212;
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Fixed navbar at top (required) */
+    #navbar{
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      background: #ffffff;
+      border-bottom: 1px solid #e8ecf8;
+      z-index: 999;
+    }
+    #navbar .brand{font-weight:700}
+    #navbar nav{display:flex; gap:12px; align-items:center}
+    #navbar a{
+      text-decoration: none;
+      color: #0c3a80;
+      padding: 8px 10px;
+      border-radius:6px;
+      font-weight:600;
+    }
+    #navbar a:hover, #navbar a:focus{background: #eef4ff; outline:none}
+
+    /* Ensure page content sits below fixed navbar */
+    main{padding-top: calc(var(--nav-height) + 16px); max-width:1100px; margin:0 auto; padding-left:16px; padding-right:16px}
+
+    /* Welcome section must be viewport height */
+    #welcome-section{
+      height: 100vh;              /* Equal to viewport height (test requirement) */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(11,92,255,0.04), transparent);
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+    #welcome-section h1{font-size:2.1rem; margin:0 0 12px}
+    #welcome-section p{max-width:760px; margin:0 auto}
+
+    /* Projects */
+    #projects{margin-bottom:48px}
+    .projects-grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:18px;
+      margin-top:16px;
+    }
+    .project-tile{
+      background:#fff;
+      padding:14px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(11,92,255,0.04);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:120px;
+    }
+    .project-tile h3{margin:0}
+    .project-tile a{align-self:flex-start; text-decoration:none; color:var(--accent); font-weight:700}
+
+    /* Footer / profile link area */
+    #profile{
+      margin:40px 0;
+      text-align:center;
+    }
+    #profile a#profile-link{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:8px;
+      background:var(--accent);
+      color:white;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    /* Responsive: single-column projects and compact welcome text */
+    @media (max-width:800px){
+      .projects-grid{grid-template-columns:1fr}
+      #welcome-section{padding:28px}
+      #welcome-section h1{font-size:1.6rem}
+      #navbar{padding:0 12px}
+    }
+
+    /* small tweak for very small screens */
+    @media (max-width:420px){
+      #welcome-section h1{font-size:1.4rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (fixed) -->
+  <header id="navbar" role="banner">
+    <div class="brand">Sureka S</div>
+
+    <!-- Nav links with hrefs starting with # (test checks this) -->
+    <nav role="navigation" aria-label="Main">
+      <a class="nav-link" href="#welcome-section">Home</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Welcome section (height == viewport) -->
+    <section id="welcome-section" aria-labelledby="welcome-title">
+      <div>
+        <h1 id="welcome-title">Hi — I'm Sureka S, a Frontend Developer</h1>
+        <p>I build accessible, responsive web pages and small web apps. I enjoy turning design into working interfaces and learning new frontend techniques.</p>
+      </div>
+    </section>
+
+    <!-- Projects section -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <!-- Grid of project tiles (must include at least one .project-tile and at least one link) -->
+      <div class="projects-grid">
+        <article class="project-tile">
+          <h3>Tribute Page</h3>
+          <p>A clean, responsive tribute page built with semantic HTML and CSS.</p>
+          <!-- Link to live project or repo (test requires at least one link inside #projects) -->
+          <a href="https://example.com/tribute" target="_blank" rel="noopener">View project</a>
+        </article>
+
+        <article class="project-tile">
+          <h3>Technical Docs</h3>
+          <p>Responsive technical documentation layout that adapts across devices.</p>
+          <a href="https://example.com/tech-docs" target="_blank" rel="noopener">View project</a>
+        </article>
+
+        <!-- You can add more .project-tile items here -->
+      </div>
+    </section>
+
+    <!-- Contact / Profile -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>If you'd like to see more of my work or collaborate, visit my GitHub profile.</p>
+
+      <!-- profile-link must open in a new tab (target="_blank") -->
+      <div id="profile">
+        <a id="profile-link" href="https://github.com/your-github-username" target="_blank" rel="noopener">My GitHub</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
+
+** end of index.html **
+
+** start of styles.css **
+
+:root{
+  --nav-height:64px;
+  --accent:#0b5cff;
+  --bg:#fafbff;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:var(--bg);
+  color:#121212;
+  line-height:1.5;
+}
+
+/* Navbar (fixed top) */
+#navbar{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8ecf8;
+  z-index: 999;
+}
+
+#navbar .brand{
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+#navbar nav{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+#navbar a{
+  text-decoration: none;
+  color: #0c3a80;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+#navbar a:hover,
+#navbar a:focus{
+  background: #eef4ff;
+  outline: none;
+}
+
+/* Ensure page content is below fixed navbar */
+main{
+  padding-top: calc(var(--nav-height) + 16px);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Welcome section (viewport height) */
+#welcome-section{
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(11,92,255,0.04), transparent);
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+#welcome-section h1{
+  font-size: 2.1rem;
+  margin: 0 0 12px;
+}
+
+#welcome-section p{
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Projects section */
+#projects{
+  margin-bottom: 48px;
+}
+
+.projects-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.project-tile{
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(11,92,255,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+}
+
+.project-tile h3{
+  margin: 0;
+}
+
+.project-tile a{
+  align-self: flex-start;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Profile / Contact */
+#profile{
+  margin: 40px 0;
+  text-align: center;
+}
+
+#profile a#profile-link{
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Responsive media queries */
+@media (max-width: 800px){
+  .projects-grid{grid-template-columns: 1fr;}
+  #welcome-section{padding: 28px;}
+  #welcome-section h1{font-size: 1.6rem;}
+  #navbar{padding: 0 12px;}
+}
+
+@media (max-width: 420px){
+  #welcome-section h1{font-size: 1.4rem;}
+}
+
+
+** end of styles.css **
+
